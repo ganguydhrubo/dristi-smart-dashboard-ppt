@@ -1,0 +1,461 @@
+import type {
+  AgentTask,
+  ForecastDay,
+  GtmSnapshot,
+  GtmTimeframe,
+  HabitItem,
+  MarketTicker,
+  ReadingItem,
+  ScheduleEvent,
+  ScreenId,
+  TaskItem,
+  WidgetConfig,
+} from '../types/dristi';
+
+export const SCREEN_ITEMS: { id: ScreenId; label: string; shortLabel: string }[] = [
+  { id: 'main', label: 'Main Dashboard', shortLabel: 'Dashboard' },
+  { id: 'productivity', label: 'Productivity', shortLabel: 'Productivity' },
+  { id: 'business', label: 'Business / GTM', shortLabel: 'Business' },
+  { id: 'agents', label: 'AI Agents', shortLabel: 'AI Agents' },
+  { id: 'personal', label: 'Personal / Life', shortLabel: 'Personal' },
+  { id: 'widgets', label: 'Custom Widgets', shortLabel: 'Widgets' },
+];
+
+export const INITIAL_TASKS: TaskItem[] = [
+  {
+    id: 'task-1',
+    title: 'Finalize Q4 enterprise pricing tiers with finance',
+    completed: false,
+    priority: 'high',
+    category: 'Strategy',
+    dueLabel: '11:00',
+    createdAt: 1733040000000,
+  },
+  {
+    id: 'task-2',
+    title: 'Review Dristi v2 enclosure thermal test report',
+    completed: false,
+    priority: 'high',
+    category: 'Work',
+    dueLabel: '14:30',
+    createdAt: 1733041000000,
+  },
+  {
+    id: 'task-3',
+    title: 'Approve Bengaluru customer summit keynote slides',
+    completed: true,
+    priority: 'medium',
+    category: 'Strategy',
+    dueLabel: '09:00',
+    createdAt: 1733042000000,
+  },
+  {
+    id: 'task-4',
+    title: 'Send weekly metrics digest to seed investors',
+    completed: false,
+    priority: 'medium',
+    category: 'Work',
+    dueLabel: '17:00',
+    createdAt: 1733043000000,
+  },
+  {
+    id: 'task-5',
+    title: 'Book physio recovery session for Thursday morning',
+    completed: false,
+    priority: 'low',
+    category: 'Personal',
+    dueLabel: '19:30',
+    createdAt: 1733044000000,
+  },
+];
+
+export const INITIAL_AGENTS: AgentTask[] = [
+  {
+    id: 'agent-1',
+    name: 'Board Brief Synthesizer',
+    role: 'Executive Ops',
+    prompt: 'Compile ARR movement, churn signals, and top product milestones into a 5-line morning memo.',
+    status: 'completed',
+    progress: 100,
+    currentStep: 'Briefing published to E-Ink digest',
+    steps: [
+      'Connecting to CRM & billing ledger',
+      'Calculating cohort expansion variance',
+      'Synthesizing 5-bullet executive brief',
+    ],
+    lastRunLabel: '08:50 AM',
+    durationSec: 14,
+    outputSummary:
+      'MRR closed at ₹48.6L (+14.2% MoM). Enterprise expansion added ₹6.1L; zero logo churn across Tier-1 accounts. Top risk: 2 renewals awaiting procurement sign-off.',
+  },
+  {
+    id: 'agent-2',
+    name: 'GTM Lead Enricher',
+    role: 'Growth & Sales',
+    prompt: 'Score 28 inbound enterprise signups from India & APAC and draft personalized outreach angles.',
+    status: 'idle',
+    progress: 0,
+    currentStep: 'Ready for dispatch',
+    steps: [
+      'Fetching overnight inbound signups',
+      'Enriching firmographics & hiring velocity',
+      'Ranking ICP fit & drafting intro hooks',
+    ],
+    lastRunLabel: 'Yesterday',
+    durationSec: 19,
+    outputSummary:
+      '11 high-intent ICP accounts identified (FinTech & Industrial IoT). Top lead: Vayu Grid Systems (450 seats, active RFP). Drafted 11 tailored outreach notes.',
+  },
+  {
+    id: 'agent-3',
+    name: 'Competitor Pricing Radar',
+    role: 'Market Intel',
+    prompt: 'Audit hardware desk display and SaaS companion pricing pages for tier shifts or new launches.',
+    status: 'idle',
+    progress: 0,
+    currentStep: 'Ready for dispatch',
+    steps: [
+      'Capturing pricing table snapshots',
+      'Diffing SKU bundles and annual discounts',
+      'Summarizing strategic positioning deltas',
+    ],
+    lastRunLabel: '2 days ago',
+    durationSec: 11,
+    outputSummary:
+      'Two peers raised annual subscription pricing by 12%; none bundle local AI brief synthesis. Opportunity to anchor Dristi Pro at ₹1,499/mo with hardware.',
+  },
+  {
+    id: 'agent-4',
+    name: 'Support Ticket Triage',
+    role: 'Customer Success',
+    prompt: 'Cluster overnight support tickets by root cause and flag firmware regressions above P2.',
+    status: 'idle',
+    progress: 0,
+    currentStep: 'Ready for dispatch',
+    steps: [
+      'Scanning 42 overnight conversations',
+      'Grouping issues by firmware & Wi-Fi logs',
+      'Escalating P1 anomalies to engineering',
+    ],
+    lastRunLabel: '07:15 AM',
+    durationSec: 9,
+    outputSummary:
+      '38 of 42 tickets auto-resolved (calendar OAuth refresh guide). 1 firmware edge case on mesh Wi-Fi sleep wake routed to embedded team.',
+  },
+];
+
+export const MARKET_TICKERS: MarketTicker[] = [
+  {
+    symbol: 'NIFTY 50',
+    name: 'NSE India',
+    price: '24,812.40',
+    change: '+0.84%',
+    up: true,
+    sparkline: [24380, 24450, 24410, 24560, 24620, 24715, 24812],
+  },
+  {
+    symbol: 'SENSEX',
+    name: 'BSE India',
+    price: '81,546.15',
+    change: '+0.76%',
+    up: true,
+    sparkline: [80400, 80620, 80580, 80910, 81120, 81300, 81546],
+  },
+  {
+    symbol: 'USD / INR',
+    name: 'FX Spot',
+    price: '84.38',
+    change: '-0.12%',
+    up: false,
+    sparkline: [84.58, 84.54, 84.51, 84.49, 84.44, 84.41, 84.38],
+  },
+  {
+    symbol: 'GOLD 10g',
+    name: 'MCX 24K',
+    price: '₹77,420',
+    change: '+0.41%',
+    up: true,
+    sparkline: [76500, 76720, 76680, 76940, 77100, 77250, 77420],
+  },
+];
+
+export const SCHEDULE_EVENTS: ScheduleEvent[] = [
+  {
+    id: 'ev-1',
+    time: '10:00',
+    title: 'Design Critique — E-Ink Typography',
+    location: 'Studio B · Indiranagar',
+    duration: '45m',
+    active: true,
+  },
+  {
+    id: 'ev-2',
+    time: '11:30',
+    title: 'Enterprise Demo — Kaveri Logistics',
+    location: 'Google Meet',
+    duration: '30m',
+  },
+  {
+    id: 'ev-3',
+    time: '14:00',
+    title: 'Hardware Supply Chain Sync',
+    location: 'Shenzhen / BLR Call',
+    duration: '60m',
+  },
+  {
+    id: 'ev-4',
+    time: '16:30',
+    title: 'GTM Pipeline Weekly Review',
+    location: 'Boardroom 2',
+    duration: '45m',
+  },
+];
+
+export const GTM_BY_TIMEFRAME: Record<GtmTimeframe, GtmSnapshot> = {
+  '7D': {
+    timeframe: '7D',
+    mrr: '₹48.6L',
+    mrrDelta: '+3.1%',
+    pipeline: '₹1.84Cr',
+    pipelineDelta: '+₹18L',
+    ndr: '118%',
+    ndrDelta: '+1.2%',
+    runway: '22 mo',
+    conversionRate: '24.6%',
+    trendPoints: [
+      { label: 'Mon', value: 44 },
+      { label: 'Tue', value: 52 },
+      { label: 'Wed', value: 49 },
+      { label: 'Thu', value: 64 },
+      { label: 'Fri', value: 71 },
+      { label: 'Sat', value: 58 },
+      { label: 'Sun', value: 76 },
+    ],
+    channels: [
+      { name: 'Inbound Organic', leads: 64, conversion: '29.4%', arr: '₹14.2L' },
+      { name: 'Outbound Enterprise', leads: 38, conversion: '21.0%', arr: '₹19.8L' },
+      { name: 'Partner Ecosystem', leads: 22, conversion: '27.2%', arr: '₹9.4L' },
+      { name: 'Product-Led Self-Serve', leads: 91, conversion: '18.5%', arr: '₹5.2L' },
+    ],
+    topDeals: [
+      { account: 'Vayu Grid Systems', stage: 'Proposal', value: '₹42L', closeDate: 'Dec 12' },
+      { account: 'Kaveri Logistics', stage: 'Security Review', value: '₹28L', closeDate: 'Dec 18' },
+      { account: 'Aranya Biotech', stage: 'Negotiation', value: '₹34L', closeDate: 'Dec 09' },
+    ],
+  },
+  '30D': {
+    timeframe: '30D',
+    mrr: '₹48.6L',
+    mrrDelta: '+14.2%',
+    pipeline: '₹1.84Cr',
+    pipelineDelta: '+22.4%',
+    ndr: '118%',
+    ndrDelta: '+3.0%',
+    runway: '22 mo',
+    conversionRate: '23.8%',
+    trendPoints: [
+      { label: 'W1', value: 38 },
+      { label: 'W2', value: 46 },
+      { label: 'W3', value: 59 },
+      { label: 'W4', value: 74 },
+      { label: 'W5', value: 82 },
+    ],
+    channels: [
+      { name: 'Inbound Organic', leads: 248, conversion: '28.1%', arr: '₹54.0L' },
+      { name: 'Outbound Enterprise', leads: 142, conversion: '19.8%', arr: '₹76.4L' },
+      { name: 'Partner Ecosystem', leads: 86, conversion: '25.5%', arr: '₹34.2L' },
+      { name: 'Product-Led Self-Serve', leads: 360, conversion: '17.4%', arr: '₹19.4L' },
+    ],
+    topDeals: [
+      { account: 'Vayu Grid Systems', stage: 'Proposal', value: '₹42L', closeDate: 'Dec 12' },
+      { account: 'Deccan FinServe', stage: 'Contract Sent', value: '₹51L', closeDate: 'Dec 06' },
+      { account: 'Aranya Biotech', stage: 'Negotiation', value: '₹34L', closeDate: 'Dec 09' },
+    ],
+  },
+  '90D': {
+    timeframe: '90D',
+    mrr: '₹48.6L',
+    mrrDelta: '+38.6%',
+    pipeline: '₹2.46Cr',
+    pipelineDelta: '+41.0%',
+    ndr: '121%',
+    ndrDelta: '+5.4%',
+    runway: '22 mo',
+    conversionRate: '22.9%',
+    trendPoints: [
+      { label: 'Sep', value: 35 },
+      { label: 'Oct', value: 51 },
+      { label: 'Nov', value: 68 },
+      { label: 'Dec', value: 86 },
+    ],
+    channels: [
+      { name: 'Inbound Organic', leads: 712, conversion: '27.4%', arr: '₹1.48Cr' },
+      { name: 'Outbound Enterprise', leads: 418, conversion: '18.9%', arr: '₹2.12Cr' },
+      { name: 'Partner Ecosystem', leads: 251, conversion: '24.8%', arr: '₹92.0L' },
+      { name: 'Product-Led Self-Serve', leads: 1090, conversion: '16.8%', arr: '₹61.5L' },
+    ],
+    topDeals: [
+      { account: 'Deccan FinServe', stage: 'Contract Sent', value: '₹51L', closeDate: 'Dec 06' },
+      { account: 'Vayu Grid Systems', stage: 'Proposal', value: '₹42L', closeDate: 'Dec 12' },
+      { account: 'Narmada Robotics', stage: 'Discovery', value: '₹64L', closeDate: 'Jan 19' },
+    ],
+  },
+  YTD: {
+    timeframe: 'YTD',
+    mrr: '₹48.6L',
+    mrrDelta: '+164%',
+    pipeline: '₹3.12Cr',
+    pipelineDelta: '+128%',
+    ndr: '124%',
+    ndrDelta: '+9.0%',
+    runway: '22 mo',
+    conversionRate: '24.1%',
+    trendPoints: [
+      { label: 'Q1', value: 22 },
+      { label: 'Q2', value: 41 },
+      { label: 'Q3', value: 64 },
+      { label: 'Q4', value: 91 },
+    ],
+    channels: [
+      { name: 'Inbound Organic', leads: 2410, conversion: '26.9%', arr: '₹4.92Cr' },
+      { name: 'Outbound Enterprise', leads: 1320, conversion: '20.4%', arr: '₹6.84Cr' },
+      { name: 'Partner Ecosystem', leads: 810, conversion: '25.1%', arr: '₹2.96Cr' },
+      { name: 'Product-Led Self-Serve', leads: 3890, conversion: '17.9%', arr: '₹2.18Cr' },
+    ],
+    topDeals: [
+      { account: 'Narmada Robotics', stage: 'Discovery', value: '₹64L', closeDate: 'Jan 19' },
+      { account: 'Deccan FinServe', stage: 'Contract Sent', value: '₹51L', closeDate: 'Dec 06' },
+      { account: 'Vayu Grid Systems', stage: 'Proposal', value: '₹42L', closeDate: 'Dec 12' },
+    ],
+  },
+};
+
+export const INITIAL_HABITS: HabitItem[] = [
+  {
+    id: 'hab-1',
+    name: 'Morning Run',
+    target: '5 km outdoor',
+    streakDays: 14,
+    completedToday: true,
+    weekHistory: [true, true, true, false, true, true, true],
+  },
+  {
+    id: 'hab-2',
+    name: 'Silent Meditation',
+    target: '20 min breathwork',
+    streakDays: 21,
+    completedToday: true,
+    weekHistory: [true, true, true, true, true, true, true],
+  },
+  {
+    id: 'hab-3',
+    name: 'Deep Reading',
+    target: '30 pages non-fiction',
+    streakDays: 8,
+    completedToday: false,
+    weekHistory: [true, false, true, true, true, true, false],
+  },
+  {
+    id: 'hab-4',
+    name: 'Hydration Target',
+    target: '3.0 L water',
+    streakDays: 11,
+    completedToday: false,
+    weekHistory: [true, true, true, true, false, true, false],
+  },
+  {
+    id: 'hab-5',
+    name: 'Digital Sunset',
+    target: 'Screens off 22:30',
+    streakDays: 6,
+    completedToday: false,
+    weekHistory: [false, true, true, true, true, true, false],
+  },
+];
+
+export const WEATHER_FORECAST: ForecastDay[] = [
+  { day: 'Tue', condition: 'Partly Cloudy', high: 26, low: 17, rainChance: 10 },
+  { day: 'Wed', condition: 'Clear', high: 27, low: 16, rainChance: 5 },
+  { day: 'Thu', condition: 'Breezy', high: 25, low: 17, rainChance: 15 },
+  { day: 'Fri', condition: 'Light Rain', high: 23, low: 18, rainChance: 60 },
+  { day: 'Sat', condition: 'Clear', high: 26, low: 16, rainChance: 10 },
+];
+
+export const READING_LIST: ReadingItem[] = [
+  {
+    title: 'The Design of Everyday Things',
+    author: 'Don Norman',
+    progressPct: 74,
+    pagesLeft: 82,
+  },
+  {
+    title: 'India After Gandhi',
+    author: 'Ramachandra Guha',
+    progressPct: 38,
+    pagesLeft: 460,
+  },
+];
+
+export const DAILY_QUOTE = {
+  text: 'Simplicity is about subtracting the obvious and adding the meaningful.',
+  author: 'John Maeda',
+};
+
+export const DEFAULT_WIDGETS: WidgetConfig[] = [
+  {
+    id: 'tasks',
+    title: 'Priority Tasks',
+    description: 'Active tasks with inline completion checkboxes.',
+    visible: true,
+    order: 0,
+  },
+  {
+    id: 'markets',
+    title: 'India Markets',
+    description: 'NIFTY 50, SENSEX, USD/INR, and Gold 10g sparklines.',
+    visible: true,
+    order: 1,
+  },
+  {
+    id: 'schedule',
+    title: 'Today Schedule',
+    description: 'Chronological meetings and deep-work blocks.',
+    visible: true,
+    order: 2,
+  },
+  {
+    id: 'agents',
+    title: 'AI Agent Pulse',
+    description: 'Latest autonomous agent brief and quick dispatch.',
+    visible: true,
+    order: 3,
+  },
+  {
+    id: 'gtm',
+    title: 'GTM Revenue Snapshot',
+    description: 'MRR, Net Dollar Retention, and pipeline pace.',
+    visible: true,
+    order: 4,
+  },
+  {
+    id: 'weather',
+    title: 'Bengaluru Weather',
+    description: 'Local temperature, AQI, and 3-day outlook.',
+    visible: true,
+    order: 5,
+  },
+  {
+    id: 'habits',
+    title: 'Daily Habits',
+    description: 'Personal habit completion score and active streaks.',
+    visible: false,
+    order: 6,
+  },
+  {
+    id: 'quote',
+    title: 'Focus Reflection',
+    description: 'Minimalist monochrome daily design quote.',
+    visible: false,
+    order: 7,
+  },
+];

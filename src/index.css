@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: #181816;
+    background-color: #e6e3dc;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Authentic E-Paper Surface & Micro-Grain */
+.eink-paper {
+  background-color: #ecece6;
+  background-image:
+    radial-gradient(rgba(20, 20, 18, 0.032) 1px, transparent 0),
+    radial-gradient(rgba(20, 20, 18, 0.022) 1px, transparent 0);
+  background-size: 6px 6px, 11px 11px;
+  background-position: 0 0, 3px 3px;
+  color: #121210;
+  font-feature-settings: "tnum" on;
+}
+
+/* Monochrome E-Ink stipple / dither pattern for fills and charts */
+.eink-dither {
+  background-image: radial-gradient(#141412 0.85px, transparent 0.85px);
+  background-size: 3px 3px;
+}
+
+.eink-dither-light {
+  background-image: radial-gradient(rgba(20, 20, 18, 0.35) 0.75px, transparent 0.75px);
+  background-size: 4px 4px;
+}
+
+.eink-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(20, 20, 18, 0.14),
+    rgba(20, 20, 18, 0.14) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+}
+
+/* Realistic E-Ink Waveform Refresh Flash Animation */
+@keyframes eink-waveform {
+  0% {
+    opacity: 0;
+    background-color: #111110;
+  }
+  18% {
+    opacity: 0.92;
+    background-color: #111110;
+  }
+  42% {
+    opacity: 0.88;
+    background-color: #f6f6f1;
+  }
+  65% {
+    opacity: 0.32;
+    background-color: #1c1c1a;
+  }
+  85% {
+    opacity: 0.12;
+    background-color: #ecece6;
+  }
+  100% {
+    opacity: 0;
+    background-color: transparent;
+  }
+}
+
+.eink-refresh-overlay {
+  animation: eink-waveform 340ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eink-refresh-overlay {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Subtle E-Ink custom scrollbar for compact internal lists */
+.eink-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.eink-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.eink-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 18, 0.28);
+  border-radius: 2px;
+}
+
+/* Physical Matte Ceramic Bezel & Studio Shadows */
+.dristi-bezel {
+  background: linear-gradient(168deg, #f9f7f2 0%, #f1eee7 46%, #e7e3da 100%);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.9) inset,
+    0 -2px 4px rgba(96, 90, 78, 0.14) inset,
+    2px 0 3px rgba(255, 255, 255, 0.6) inset,
+    -2px 0 4px rgba(102, 96, 84, 0.1) inset,
+    0 28px 58px -18px rgba(32, 29, 24, 0.34),
+    0 12px 24px -10px rgba(32, 29, 24, 0.2),
+    0 1px 3px rgba(32, 29, 24, 0.12);
+}
+
+.dristi-screen-recess {
+  box-shadow:
+    0 2px 5px rgba(18, 17, 15, 0.26) inset,
+    0 0 0 1px rgba(24, 23, 20, 0.24),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dristi-stand-neck {
+  background: linear-gradient(90deg, #cbc6bc 0%, #e4e0d8 26%, #efece5 52%, #d8d3c9 78%, #bab4a9 100%);
+  box-shadow:
+    0 6px 10px -2px rgba(28, 25, 20, 0.3) inset,
+    0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.dristi-stand-base {
+  background: linear-gradient(180deg, #f3f0e8 0%, #e4e0d6 55%, #cfc9be 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 -2px 3px rgba(72, 66, 56, 0.18) inset,
+    0 18px 26px -10px rgba(28, 25, 20, 0.34),
+    0 5px 10px -2px rgba(28, 25, 20, 0.22);
+}
+
+/* Clean Landscape Print / Save-as-PDF for Investor Pitch Deck */
+@page {
+  size: 1200px 675px;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .pitch-print-page {
+    break-after: page;
+    page-break-after: always;
+    width: 1200px;
+    height: 675px;
+    overflow: hidden;
+  }
+}
+
